@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletos Selección Guatemala</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Personalizado -->
+    <style>
+        :root {
+            --guatemala-blue: #0066CC;
+            --guatemala-white: #FFFFFF;
+            --guatemala-gold: #FFD700;
+        }
+        
+        body {
+            background-image: url('https://img.asmedia.epimg.net/resizer/v2/IZRV37MQUBGJBDJEA36QFAS5VE.jpeg?auth=adc86f1bd18c0e6f625db2c973bb03531eb10b85cc81b6690162e699008999fe&width=1200&height=675&smart=true');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 102, 204, 0.3);
+            z-index: -1;
+        }
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            margin: 2rem auto;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header {
+            background: linear-gradient(45deg, var(--guatemala-blue), #004499);
+            color: var(--guatemala-white);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .match-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.25);
+        }
+        
+        .match-header {
+            background: linear-gradient(45deg, var(--guatemala-blue), #004499);
+            color: var(--guatemala-white);
+            padding: 1.5rem;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .match-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .match-venue {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .price-section {
+            padding: 1.5rem;
+        }
+        
+        .price-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--guatemala-blue);
+        }
+        
+        .price-label {
+            font-weight: bold;
+            color: var(--guatemala-blue);
+            font-size: 1.1rem;
+        }
+        
+        .price-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .stadium-info {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .stadium-icon {
+            font-size: 3rem;
+            color: var(--guatemala-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--guatemala-blue);
+            border-color: var(--guatemala-blue);
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #004499;
+            border-color: #004499;
+            transform: translateY(-2px);
+        }
+        
+        .flag-icon {
+            font-size: 2rem;
+            margin: 0 0.5rem;
+        }
+        
+        .flag-image {
+            width: 40px;
+            height: 30px;
+            border-radius: 4px;
+            margin: 0 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .match-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .footer {
+            background: var(--guatemala-blue);
+            color: var(--guatemala-white);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .purchase-form {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 1rem;
+            border: 2px solid var(--guatemala-blue);
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            font-weight: bold;
+            color: var(--guatemala-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 0.75rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--guatemala-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            border-color: #28a745;
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+            border-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+        
+        .purchase-summary {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 1rem;
+            display: none;
+            text-align: center;
+        }
+        
+        .summary-item {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1><i class="fas fa-futbol flag-icon"></i> Boletos Selección Guatemala</h1>
+                <p>¡Apoya a nuestra selección nacional!</p>
+            </div>
+            
+            <!-- Información del Estadio -->
+            <div class="container">
+                <div class="stadium-info">
+                    <i class="fas fa-stadium stadium-icon"></i>
+                    <h3>Estadio El Trébol</h3>
+                    <p class="mb-0">Todos los partidos se realizarán en el Estadio El Trébol</p>
+                </div>
+                
+                <!-- Partidos Disponibles -->
+                <div class="row">
+                    <!-- Partido 1: Guatemala vs Panamá -->
+                    <div class="col-lg-6">
+                        <div class="card match-card">
+                            <div class="match-header">
+                                <div class="match-title">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Flag_of_Guatemala.svg" alt="Bandera Guatemala" class="flag-image">
+                                    Guatemala vs Panamá
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Flag_of_Panama.svg" alt="Bandera Panamá" class="flag-image">
+                                </div>
+                                <div class="match-venue">
+                                    <i class="fas fa-map-marker-alt"></i> Estadio El Trébol
+                                </div>
+                            </div>
+                            <div class="price-section">
+                                <h5 class="text-center mb-4" style="color: var(--guatemala-blue);">
+                                    <i class="fas fa-ticket-alt"></i> Precios de Boletos
+                                </h5>
+                                
+                                <div class="price-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="price-label">Localidad General</span>
+                                        <span class="price-value">Q. 400.00</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="price-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="price-label">Localidad Tribuna</span>
+                                        <span class="price-value">Q. 800.00</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary" onclick="togglePurchaseForm('panama')">
+                                        <i class="fas fa-shopping-cart"></i> Comprar Boletos
+                                    </button>
+                                </div>
+                                
+                                <!-- Formulario de Compra para Guatemala vs Panamá -->
+                                <div id="purchase-form-panama" class="purchase-form">
+                                    <h5 class="text-center mb-4" style="color: var(--guatemala-blue);">
+                                        <i class="fas fa-ticket-alt"></i> Formulario de Compra
+                                    </h5>
+                                    
+                                    <div class="form-group">
+                                        <label for="nombreCompleto" class="form-label">Nombre Completo</label>
+                                        <input type="text" class="form-control" id="nombreCompleto" placeholder="Ingresa tu nombre completo">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="cantidadBoletos" class="form-label">Cantidad de Boletos</label>
+                                        <input type="number" class="form-control" id="cantidadBoletos" min="1" max="10" placeholder="Ingresa la cantidad">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="localidad" class="form-label">Localidad</label>
+                                        <select class="form-control" id="localidad">
+                                            <option value="">Selecciona una localidad</option>
+                                            <option value="general">Localidad General - Q. 400.00</option>
+                                            <option value="tribuna">Localidad Tribuna - Q. 800.00</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <button class="btn btn-success" onclick="procesarCompra('panama')">
+                                            <i class="fas fa-check"></i> COMPRAR
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Resumen de Compra -->
+                                <div id="purchase-summary-panama" class="purchase-summary">
+                                    <h5><i class="fas fa-receipt"></i> Resumen de Compra</h5>
+                                    <div class="summary-item">
+                                        <strong>Nombre:</strong> <span id="summary-nombre"></span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <strong>Partido:</strong> Guatemala vs Panamá
+                                    </div>
+                                    <div class="summary-item">
+                                        <strong>Localidad:</strong> <span id="summary-localidad"></span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <strong>Cantidad de Boletos:</strong> <span id="summary-cantidad"></span>
+                                    </div>
+                                    <div class="summary-total">
+                                        <strong>TOTAL: <span id="summary-total"></span></strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Partido 2: Guatemala vs Suriname -->
+                    <div class="col-lg-6">
+                        <div class="card match-card">
+                            <div class="match-header">
+                                <div class="match-title">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Flag_of_Guatemala.svg" alt="Bandera Guatemala" class="flag-image">
+                                    Guatemala vs Suriname
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Flag_of_Suriname.svg" alt="Bandera Suriname" class="flag-image">
+                                </div>
+                                <div class="match-venue">
+                                    <i class="fas fa-map-marker-alt"></i> Estadio El Trébol
+                                </div>
+                            </div>
+                            <div class="price-section">
+                                <h5 class="text-center mb-4" style="color: var(--guatemala-blue);">
+                                    <i class="fas fa-ticket-alt"></i> Precios de Boletos
+                                </h5>
+                                
+                                <div class="price-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="price-label">Localidad General</span>
+                                        <span class="price-value">Q. 1,200.00</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="price-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="price-label">Localidad Tribuna</span>
+                                        <span class="price-value">Q. 3,000.00</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-shopping-cart"></i> Comprar Boletos
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p class="mb-0">
+                    <i class="fas fa-heart" style="color: #ff6b6b;"></i> 
+                    ¡Vamos Guatemala! 
+                    <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+                </p>
+                <small>© 2024 Sistema de Boletos Selección Guatemala</small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personalizado -->
+    <script>
+        // Función para mostrar/ocultar formulario de compra
+        function togglePurchaseForm(partido) {
+            if (partido === 'panama') {
+                const form = document.getElementById('purchase-form-panama');
+                const summary = document.getElementById('purchase-summary-panama');
+                
+                if (form.style.display === 'none' || form.style.display === '') {
+                    form.style.display = 'block';
+                    summary.style.display = 'none';
+                } else {
+                    form.style.display = 'none';
+                }
+            } else {
+                alert('¡Gracias por tu interés! La funcionalidad de compra estará disponible próximamente.');
+            }
+        }
+        
+        // Función para procesar la compra
+        function procesarCompra(partido) {
+            if (partido === 'panama') {
+                const nombre = document.getElementById('nombreCompleto').value;
+                const cantidad = document.getElementById('cantidadBoletos').value;
+                const localidad = document.getElementById('localidad').value;
+                
+                // Validar campos
+                if (!nombre || !cantidad || !localidad) {
+                    alert('Por favor completa todos los campos.');
+                    return;
+                }
+                
+                if (cantidad < 1 || cantidad > 10) {
+                    alert('La cantidad de boletos debe estar entre 1 y 10.');
+                    return;
+                }
+                
+                // Calcular precio
+                let precioUnitario = 0;
+                let nombreLocalidad = '';
+                
+                if (localidad === 'general') {
+                    precioUnitario = 400;
+                    nombreLocalidad = 'Localidad General';
+                } else if (localidad === 'tribuna') {
+                    precioUnitario = 800;
+                    nombreLocalidad = 'Localidad Tribuna';
+                }
+                
+                const total = precioUnitario * parseInt(cantidad);
+                
+                // Mostrar resumen
+                document.getElementById('summary-nombre').textContent = nombre;
+                document.getElementById('summary-localidad').textContent = nombreLocalidad;
+                document.getElementById('summary-cantidad').textContent = cantidad;
+                document.getElementById('summary-total').textContent = `Q. ${total.toFixed(2)}`;
+                
+                // Ocultar formulario y mostrar resumen
+                document.getElementById('purchase-form-panama').style.display = 'none';
+                document.getElementById('purchase-summary-panama').style.display = 'block';
+            }
+        }
+        
+        // Efectos adicionales para los botones (excepto el de Panamá)
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            if (!button.onclick) {
+                button.addEventListener('click', function() {
+                    alert('¡Gracias por tu interés! La funcionalidad de compra estará disponible próximamente.');
+                });
+            }
+        });
+        
+        // Animación de entrada para las tarjetas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.match-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
